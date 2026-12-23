@@ -27,7 +27,6 @@ Desktop.ini
 ehthumbs.db
 
 # IDE & Editor files
-.vscode/
 .idea/
 *.swp
 *.swo
@@ -40,6 +39,5 @@ cache/
 *.fatbin
 
 # Environment / secrets
-.env
-.env.*
 !.env.example
+config.bat

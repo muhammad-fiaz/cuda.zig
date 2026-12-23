@@ -1,7 +1,7 @@
 <div align="center">
-    
+
 # CUDA.Zig
-    
+
 <a href="https://muhammad-fiaz.github.io/cuda.zig/"><img src="https://img.shields.io/badge/docs-muhammad--fiaz.github.io-blue" alt="Documentation"></a>
 <a href="https://ziglang.org/"><img src="https://img.shields.io/badge/Zig-0.17.0-orange.svg?logo=zig" alt="Zig Version"></a>
 <a href="https://github.com/muhammad-fiaz/cuda.zig"><img src="https://img.shields.io/github/stars/muhammad-fiaz/cuda.zig" alt="GitHub stars"></a>
@@ -13,9 +13,8 @@
 <img src="https://img.shields.io/badge/platforms-linux%20%7C%20windows%20%7C%20macos-blue" alt="Supported Platforms">
 <a href="https://github.com/muhammad-fiaz/cuda.zig/actions/workflows/github-code-scanning/codeql"><img src="https://github.com/muhammad-fiaz/cuda.zig/actions/workflows/github-code-scanning/codeql/badge.svg" alt="CodeQL"></a>
 <a href="https://github.com/muhammad-fiaz/cuda.zig/releases/latest"><img src="https://img.shields.io/github/v/release/muhammad-fiaz/cuda.zig?label=Latest%20Release&style=flat-square" alt="Latest Release"></a>
-<a href="https://pay.muhammadfiaz.com"><img src="https://img.shields.io/badge/Sponsor-pay.muhammadfiaz.com-ff69b4?style=flat&logo=heart" alt="Sponsor"></a>
-<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/Sponsor-GitHub-pink?style=social&logo=github" alt="GitHub Sponsors"></a>
 <a href="https://hits.sh/muhammad-fiaz/cuda.zig/"><img src="https://hits.sh/muhammad-fiaz/cuda.zig.svg?label=Visitors&extraCount=0&color=green" alt="Repo Visitors"></a>
+<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 
 <p><em>A production-ready, high-performance CUDA Runtime and Driver API library for Zig.</em></p>
 
@@ -30,7 +29,7 @@
 `cuda.zig` is a modern, production-grade CUDA library for Zig, featuring zero-link dynamic loading, complete CUDA Driver and Runtime bindings, high-level GPU abstractions, typed tensor operations, NVRTC runtime compilation, and automatic CPU fallback.
 
 > [!TIP]
-> If you build with cuda.zig, make sure to give it a star. ⭐
+> If you build with cuda.zig, make sure to give it a star.
 
 > [!NOTE]
 > **Production Readiness:** `cuda.zig` is zero-dependency at link-time. It probes system libraries dynamically (`nvcuda.dll` / `cudart64_*.dll` / `libcuda.so` / `libcudart.so`) and gracefully switches to a CPU fallback implementation when CUDA is unavailable, ensuring downstream applications never hard-crash.
@@ -120,7 +119,7 @@ Zig makes cross-compilation easy. Build for any target from any host:
 # Build for Linux ARM64 from Windows
 zig build -Dtarget=aarch64-linux
 
-# Build for Windows from Linux  
+# Build for Windows from Linux
 zig build -Dtarget=x86_64-windows
 ```
 
@@ -132,7 +131,7 @@ zig build -Dtarget=x86_64-windows
 
 ### Method 1: Zig Fetch (Recommended)
 
-For **Zig 0.17** — **Latest Release (v0.0.3)**:
+For **Zig 0.17** - **Latest Release (v0.0.3)**:
 
 ```bash
 zig fetch --save https://github.com/muhammad-fiaz/cuda.zig/archive/refs/tags/0.0.3.tar.gz
@@ -163,10 +162,10 @@ Add the dependency to your `build.zig.zon` file.
 
 ```zig
 .dependencies = .{
-    .cuda = .{
-        .url = "https://github.com/muhammad-fiaz/cuda.zig/archive/refs/tags/0.0.3.tar.gz",
-        .hash = "...", // Run `zig fetch --save <url>` to generate the hash.
-    },
+ .cuda = .{
+ .url = "https://github.com/muhammad-fiaz/cuda.zig/archive/refs/tags/0.0.3.tar.gz",
+ .hash = "...", // Run `zig fetch --save <url>` to generate the hash.
+ },
 },
 ```
 
@@ -184,9 +183,9 @@ To use a local checkout from another project, add a path dependency to your `bui
 
 ```zig
 .dependencies = .{
-    .cuda = .{
-        .path = "../cuda.zig",
-    },
+ .cuda = .{
+ .path = "../cuda.zig",
+ },
 },
 ```
 
@@ -196,8 +195,8 @@ After adding the dependency, import the module in your `build.zig`:
 
 ```zig
 const cuda_dep = b.dependency("cuda", .{
-    .target = target,
-    .optimize = optimize,
+ .target = target,
+ .optimize = optimize,
 });
 exe.root_module.addImport("cuda", cuda_dep.module("cuda"));
 ```
@@ -211,29 +210,29 @@ const std = @import("std");
 const cuda = @import("cuda");
 
 pub fn main() !void {
-    std.debug.print("=== cuda.zig Quick Start ===\n", .{});
+ std.debug.print("=== cuda.zig Quick Start ===\n", .{});
 
-    if (!cuda.isAvailable()) {
-        std.debug.print("Operating in CPU Fallback mode (no CUDA GPU detected).\n", .{});
-    } else {
-        const count = try cuda.deviceCount();
-        std.debug.print("Found {d} CUDA device(s).\n", .{count});
+ if (!cuda.isAvailable()) {
+ std.debug.print("Operating in CPU Fallback mode (no CUDA GPU detected).\n", .{});
+ } else {
+ const count = try cuda.deviceCount();
+ std.debug.print("Found {d} CUDA device(s).\n", .{count});
 
-        const dev = try cuda.Device.init(0);
-        std.debug.print("Device 0: {s}\n", .{try dev.name()});
-    }
+ const dev = try cuda.Device.init(0);
+ std.debug.print("Device 0: {s}\n", .{try dev.name()});
+ }
 
-    // Typed device buffer (works on both GPU and CPU fallback)
-    var buf = try cuda.DeviceBuffer(f32).alloc(1024);
-    defer buf.free();
+ // Typed device buffer (works on both GPU and CPU fallback)
+ var buf = try cuda.DeviceBuffer(f32).alloc(1024);
+ defer buf.free();
 
-    const input_data = [_]f32{ 1.0, 2.0, 3.0, 4.0 };
-    try buf.copyFromHost(&input_data);
+ const input_data = [_]f32{ 1.0, 2.0, 3.0, 4.0 };
+ try buf.copyFromHost(&input_data);
 
-    var output_data: [4]f32 = undefined;
-    try buf.copyToHost(&output_data);
+ var output_data: [4]f32 = undefined;
+ try buf.copyToHost(&output_data);
 
-    std.debug.print("Output: {any}\n", .{output_data});
+ std.debug.print("Output: {any}\n", .{output_data});
 }
 ```
 
@@ -244,21 +243,21 @@ const std = @import("std");
 const cuda = @import("cuda");
 
 pub fn main() !void {
-    const allocator = std.heap.page_allocator;
+ const allocator = std.heap.page_allocator;
 
-    // N-Dimensional Tensor Broadcasting
-    var a = try cuda.Tensor(f32).fromSlice(&.{ 1, 2, 3, 4, 5, 6 }, &.{ 2, 3 });
-    defer a.deinit();
-    var bias = try cuda.Tensor(f32).fromSlice(&.{ 10, 20, 30 }, &.{3});
-    defer bias.deinit();
+ // N-Dimensional Tensor Broadcasting
+ var a = try cuda.Tensor(f32).fromSlice(&.{ 1, 2, 3, 4, 5, 6 }, &.{ 2, 3 });
+ defer a.deinit();
+ var bias = try cuda.Tensor(f32).fromSlice(&.{ 10, 20, 30 }, &.{3});
+ defer bias.deinit();
 
-    var c = try a.broadcastAdd(bias);
-    defer c.deinit();
+ var c = try a.broadcastAdd(bias);
+ defer c.deinit();
 
-    const result = try c.toHost(allocator);
-    defer allocator.free(result);
+ const result = try c.toHost(allocator);
+ defer allocator.free(result);
 
-    std.debug.print("Broadcast Output: {any}\n", .{result});
+ std.debug.print("Broadcast Output: {any}\n", .{result});
 }
 ```
 
@@ -308,3 +307,7 @@ zig build test
 ## License
 
 MIT License - Copyright (c) 2026 Muhammad Fiaz
+
+## Support
+
+If this project helps you, support its development through [GitHub Sponsors](https://github.com/sponsors/muhammad-fiaz).
